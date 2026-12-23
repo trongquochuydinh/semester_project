@@ -1,11 +1,11 @@
-# PAI-E Semester Work
+# PIA-E and DCE Semester Work
 
-* Subject: KIV/PIA-E
+* Subject: KIV/PIA-E, KIV/DCE
 * Student: Trong Quoc Huy Dinh
 * Personal number: A25N0040P
 * Email: qhdt@students.zcu.cz
 
-## Warehouse Management System (PIA Semester Project)
+## Warehouse Management System
 
 A full-stack web application for managing warehouse inventory and orders with role-based access control.
 
