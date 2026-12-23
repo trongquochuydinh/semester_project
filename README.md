@@ -134,6 +134,47 @@ python -c "import secrets; print(secrets.token_urlsafe(64))"
 **Note:** On first startup, the database initialization script located in the
 `db/` directory is executed automatically to create the required schema.
 
+### Run locally with Minikube
+
+With Docker Desktop running and Minikube, `kubectl`, and Python 3 installed,
+run this from the repository root:
+
+```bash
+python3 k8s/run_local.py
+```
+
+The launcher creates or reuses the `inventory-local` Minikube profile, builds
+both images, applies the Kubernetes manifests, waits for the Pods, and forwards
+the [web app](http://localhost:8000/) and [API docs](http://localhost:8500/docs)
+to your browser. The first run seeds a separate PostgreSQL database from
+`db/schema.sql`. Later runs keep its data and credentials.
+
+- Add `--stop-compose` if this project's Compose stack is using those ports.
+  The launcher stops the Compose containers after Minikube is ready. Run
+  `docker compose start` when you're ready to switch back.
+- Add `--adminer` to open [Adminer](http://localhost:8080/). Use `db` as the
+  PostgreSQL server, `postgres` as the user, and `inventory_db` as the database.
+  Retrieve the generated database password with:
+
+  ```bash
+  kubectl --context inventory-local -n inventory get secret inventory-secrets \
+    -o jsonpath='{.data.DB_PASSWORD}' | python3 -m base64 -d
+  ```
+
+Press Ctrl+C to close the forwards. Deployments stay running in Minikube. Use
+`minikube stop -p inventory-local` to stop the cluster and keep its data for
+the next run.
+
+The seeded logins below work with Minikube. For GitHub login, configure a local
+OAuth app using `http://localhost:8500/api/auth/github/callback`, then add
+`GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` as `KEY=value` lines in the ignored
+`k8s/.env` file. The launcher loads that file when present.
+
+Run `python3 tests/minikube_smoke.py` to verify seeded login, item creation, and
+data persistence across replacement of the PostgreSQL Pod. The smoke test opens
+its own local port forward and leaves a uniquely named test item in the Minikube
+database. Run it against a profile seeded for local testing.
+
 ### Using Github Login
 
 To log into the app using a Github account, you must do these steps:
@@ -157,7 +198,8 @@ To log into the app using a Github account, you must do these steps:
 
 ## Service Ports
 
-Once Docker is running, you can access the following services:
+Docker Compose publishes the following ports. See the port forwards above for
+Minikube access.
 
 * **Web Application:** [http://localhost:8000](http://localhost:8000)
 * **API:** [http://localhost:8500](http://localhost:8500)
