@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: inventory-config
+data:
+  APP_ENV: development
+  DB_HOST: db
+  DB_NAME: inventory_db
+  DB_USER: postgres
+  API_URL: http://api:8500
+  CANONICAL_HOST: localhost:8000
+  GITHUB_REDIRECT_URI: http://localhost:8500/api/auth/github/callback

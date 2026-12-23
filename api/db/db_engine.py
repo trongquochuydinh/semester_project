@@ -20,6 +20,7 @@ else:
     db_string = "postgresql://{2}:{3}@{0}/{1}".format(host, dbname, user, password)
     DB = create_engine(
         db_string,
+        pool_pre_ping=True,
         pool_size=10,
         max_overflow=20,
         pool_timeout=30,
